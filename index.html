@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compras con Jhon - Tu tienda de delivery local">
+    <meta name="theme-color" content="#6366f1">
+    <title>🛒 Compras con Jhon</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🛒 Compras con Jhon</h1>
+                <div id="rateBanner" class="rate-banner">💱 Tasa: 1 USD = 38.00 Bs</div>
+                <button class="cart-button" id="cartBtn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L11 8M15 8L17 2M4 8h16l-1 13H5L4 8z"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Categorías -->
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Todos</button>
+                <button class="category-btn" data-category="Básicos">Básicos</button>
+                <button class="category-btn" data-category="Proteínas">Proteínas</button>
+                <button class="category-btn" data-category="Refrigerados">Refrigerados</button>
+                <button class="category-btn" data-category="Limpieza">Limpieza</button>
+                <button class="category-btn" data-category="Snacks">Snacks</button>
+            </div>
+
+            <!-- Productos -->
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Mi Carrito</h2>
+            <button class="close-cart" id="closeCartBtn">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <p>Tu carrito está vacío</p>
+                <p class="empty-cart-subtitle">¡Agrega productos para comenzar!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total USD:</span>
+                <span class="total-amount" id="totalAmount">$0.00</span>
+            </div>
+            <div class="cart-total cart-total-bs">
+                <span>Total Bs:</span>
+                <span class="total-amount" id="totalAmountBS">Bs 0.00</span>
+            </div>
+            <button class="btn-primary btn-checkout" id="checkoutBtn" disabled>
+                📱 Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Panel Admin (oculto, triple-click en logo) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <h3>⚙️ Panel Administrador</h3>
+            <p class="admin-hint">Triple-click en el logo para abrir</p>
+
+            <label>Tasa de cambio (Bs por 1 USD)</label>
+            <input type="number" id="adminRateInput" step="0.01" min="1" placeholder="Ej: 38">
+
+            <label>Margen global % (dejar vacío = por categoría)</label>
+            <div class="admin-margin-row">
+                <input type="number" id="adminMarginInput" step="1" min="0" max="100" placeholder="Ej: 20">
+                <button id="adminMarginReset" class="btn-outline">Resetear</button>
+            </div>
+
+            <div class="admin-info">
+                <small>Márgenes por defecto:<br>
+                Básicos 18% · Proteínas 22% · Limpieza 25% · Snacks 28% · Refrigerados 20%<br>
+                + Fondo de seguridad: $0.03 por producto</small>
+            </div>
+
+            <div class="admin-actions">
+                <button id="adminSaveBtn" class="btn-primary">💾 Guardar</button>
+                <button id="adminCancelBtn" class="btn-outline">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <button class="nav-item active">
+            <svg width="24" height="24" fill="currentColor">
+                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+            </svg>
+            <span>Inicio</span>
+        </button>
+        <button class="nav-item" id="bottomCartBtn">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 2L11 8M15 8L17 2M4 8h16l-1 13H5L4 8z"/>
+            </svg>
+            <span>Carrito</span>
+            <span class="nav-badge" id="navBadge" style="display:none">0</span>
+        </button>
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/pricing.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
